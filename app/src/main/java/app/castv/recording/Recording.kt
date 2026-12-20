@@ -18,6 +18,7 @@ import androidx.core.content.ContextCompat
 import androidx.documentfile.provider.DocumentFile
 import app.castv.CasApp
 import app.castv.R
+import app.castv.core.HlsCrypto
 import app.castv.data.Http
 import app.castv.data.RecStatus
 import app.castv.data.RecordingEntity
@@ -37,9 +38,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
-import javax.crypto.Cipher
-import javax.crypto.spec.IvParameterSpec
-import javax.crypto.spec.SecretKeySpec
 
 object RecordingScheduler {
     private const val ACTION = "app.castv.action.RECORD"
@@ -302,7 +300,7 @@ class RecordingService : Service() {
                     if (done.add(seg)) {
                         var data = download(seg, ua) ?: continue
                         val k = key
-                        if (k != null) data = decrypt(data, k, iv ?: ivFor(seqNo))
+                        if (k != null) data = HlsCrypto.decrypt(data, k, iv ?: ivFor(seqNo))
                         out.write(data)
                         onBytes(data.size.toLong())
                         if (done.size > 500) done.remove(done.first())
@@ -321,10 +319,6 @@ class RecordingService : Service() {
 
     private fun hex(s: String): ByteArray = s.padStart(32, '0').chunked(2).map { it.toInt(16).toByte() }.toByteArray()
     private fun ivFor(seq: Long): ByteArray = ByteArray(16).also { b -> for (i in 0 until 8) b[15 - i] = (seq shr (8 * i)).toByte() }
-
-    private fun decrypt(data: ByteArray, key: ByteArray, iv: ByteArray): ByteArray = runCatching {
-        Cipher.getInstance("AES/CBC/PKCS5Padding").apply { init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), IvParameterSpec(iv)) }.doFinal(data)
-    }.getOrDefault(data)
 
     override fun onDestroy() {
         running = false

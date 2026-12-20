@@ -94,7 +94,8 @@
 
         <receiver android:name=".recording.RecordingAlarmReceiver" android:exported="false" />
         <receiver android:name=".system.ReminderReceiver" android:exported="false" />
-        <receiver android:name=".system.BootReceiver" android:exported="true">
+        <!-- Not exported: the system can still deliver these broadcasts, other apps can't fake them. -->
+        <receiver android:name=".system.BootReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.QUICKBOOT_POWERON" />
