@@ -31,6 +31,18 @@ class HlsCryptoTest {
         assertArrayEquals(plain, HlsCrypto.decrypt(encrypt(plain), key, iv))
     }
 
+    @Test fun unpaddedTsSegmentEndingInOneKeepsItsLastByte() {
+        val plain = ByteArray(188 * 4) { 0x47 }.also { it[it.size - 1] = 1 }
+        assertArrayEquals(plain, HlsCrypto.decrypt(encrypt(plain), key, iv))
+    }
+
+    @Test fun removesPaddingFromTsSegments() {
+        for (packets in 1..8) {
+            val plain = ByteArray(188 * packets) { 0x47 }
+            assertArrayEquals(plain, HlsCrypto.decrypt(encrypt(pad(plain)), key, iv))
+        }
+    }
+
     @Test fun returnsUndecryptableDataUnchanged() {
         val data = ByteArray(17) { 5 }
         assertArrayEquals(data, HlsCrypto.decrypt(data, key, iv))
