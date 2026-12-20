@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.castv.CoreTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T13:37:13.234Z" hostname="runnervmee2he" time="0.3">
+  <properties/>
+  <testcase name="namesAndProxy" classname="app.castv.CoreTest" time="0.155"/>
+  <testcase name="catchupTemplates" classname="app.castv.CoreTest" time="0.04"/>
+  <testcase name="flussonicAndXtream" classname="app.castv.CoreTest" time="0.054"/>
+  <testcase name="xmltvTimes" classname="app.castv.CoreTest" time="0.012"/>
+  <testcase name="parsesM3uWithAttributesAndOptions" classname="app.castv.CoreTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

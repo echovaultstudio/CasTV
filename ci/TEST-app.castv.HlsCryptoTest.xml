@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="app.castv.HlsCryptoTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-20T13:37:13.540Z" hostname="runnervmee2he" time="0.137">
+  <properties/>
+  <testcase name="removesPaddingFromTsSegments" classname="app.castv.HlsCryptoTest" time="0.085"/>
+  <testcase name="returnsUndecryptableDataUnchanged" classname="app.castv.HlsCryptoTest" time="0.006"/>
+  <testcase name="keepsSegmentsWithoutPadding" classname="app.castv.HlsCryptoTest" time="0.001"/>
+  <testcase name="unpaddedTsSegmentEndingInOneKeepsItsLastByte" classname="app.castv.HlsCryptoTest" time="0.001"/>
+  <testcase name="removesPaddingForEveryLength" classname="app.castv.HlsCryptoTest" time="0.036"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
