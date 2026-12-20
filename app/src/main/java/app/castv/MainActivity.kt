@@ -1,5 +1,6 @@
 package app.castv
 
+import android.annotation.SuppressLint
 import android.app.AlarmManager
 import android.app.PictureInPictureParams
 import android.content.Intent
@@ -181,6 +182,8 @@ class MainActivity : ComponentActivity() {
         afr.reset()
     }
 
+    // Activity.dispatchKeyEvent is public; lint only objects to the androidx base class redeclaring it.
+    @SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         // The Guide and Search buttons work from anywhere.
         if (event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {

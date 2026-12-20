@@ -564,7 +564,7 @@ fun SideMenu(vm: MainViewModel) {
 fun ChannelMenu(vm: MainViewModel, c: Channel, onDismiss: () -> Unit) {
     val scope = rememberCoroutineScope()
     var sub by remember { mutableStateOf<String?>(null) }
-    val catalog = vm.catalog.value
+    val catalog by vm.catalog.collectAsState()
     val customGroups = catalog.groups.filter { it.ref.kind == GroupKind.CUSTOM }
     when (sub) {
         null -> ActionsDialog(c.name, buildList<Pair<String, () -> Unit>> {
@@ -670,7 +670,8 @@ fun ProgrammeMenu(vm: MainViewModel, c: Channel, p: ProgrammeEntity, onDismiss: 
     val now = System.currentTimeMillis() / 1000
     val reminder = vm.reminderFor(c, p)
     val rec = vm.recordingFor(c, p)
-    val inList = vm.repo.myList.value.any { it.key == "p|${c.key}|${p.start}" }
+    val myList by vm.repo.myList.collectAsState()
+    val inList = myList.any { it.key == "p|${c.key}|${p.start}" }
     val scope = rememberCoroutineScope()
     ActionsDialog(p.title, buildList<Pair<String, () -> Unit>> {
         if (p.start <= now) add("Watch" to { vm.playProgramme(c, p); onPlayed() })

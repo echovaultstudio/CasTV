@@ -29,5 +29,5 @@ or by copying it over, and allow installs from unknown sources.
 
 ## Building
 
-`gradle :app:assembleRelease` with JDK 17, Gradle 8.14 and the Android SDK (API 36). Every push builds the APK on
-GitHub Actions (`.github/workflows/build.yml`) and publishes it as a release.
+`gradle :app:assembleRelease` with JDK 17, Gradle 8.14 and the Android SDK (API 36). GitHub Actions
+(`.github/workflows/build.yml`) tests, lints and builds every pull request, and publishes builds of `main` as releases.

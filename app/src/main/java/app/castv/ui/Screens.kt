@@ -193,7 +193,8 @@ private fun CustomRecordingDialog(vm: MainViewModel, onDismiss: () -> Unit) {
     var channel by remember { mutableStateOf<Channel?>(null) }
     var startOffsetMin by remember { mutableIntStateOf(0) }
     var durationMin by remember { mutableIntStateOf(60) }
-    val channels = vm.catalog.value.channels
+    val catalog by vm.catalog.collectAsState()
+    val channels = catalog.channels
     when (step) {
         "channel" -> ChoiceDialog("Channel", channels.map { it to "${it.number}  ${it.name}" }, null, onDismiss) { channel = it; step = "start" }
         "start" -> ChoiceDialog(
@@ -346,7 +347,7 @@ fun MultiviewScreen(vm: MainViewModel) {
     val ctx = LocalContext.current
     val ui = LocalUi.current
     val scope = rememberCoroutineScope()
-    val start = vm.current.value
+    val start by vm.current.collectAsState()
     val tiles = remember { mutableStateListOf<Channel?>().apply { add(start); add(null) } }
     val players = remember { mutableStateListOf<ExoPlayer>() }
     var focusedTile by remember { mutableIntStateOf(0) }

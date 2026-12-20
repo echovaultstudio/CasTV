@@ -1,0 +1,24 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      # These only work in matching versions, so they are updated together.
+      kotlin:
+        patterns: ["org.jetbrains.kotlin*", "com.google.devtools.ksp*"]
+      media3:
+        patterns: ["androidx.media3:*", "org.jellyfin.media3:*"]
+      androidx:
+        patterns: ["androidx.*"]
+        exclude-patterns: ["androidx.media3:*"]

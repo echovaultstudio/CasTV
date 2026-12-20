@@ -486,8 +486,9 @@ fun TrackDialogs(vm: MainViewModel, which: String?, onDismiss: () -> Unit) {
         }
         "display" -> {
             var mode by remember { mutableStateOf<String?>(null) }
+            val current by vm.displayMode.collectAsState()
             val m = mode
-            if (m == null) ChoiceDialog("Display mode", listOf("fit" to "Normal", "fill" to "Full (stretch)", "zoom" to "Zoom (crop)", "reduced" to "Reduced"), vm.displayMode.value, onDismiss) { mode = it }
+            if (m == null) ChoiceDialog("Display mode", listOf("fit" to "Normal", "fill" to "Full (stretch)", "zoom" to "Zoom (crop)", "reduced" to "Reduced"), current, onDismiss) { mode = it }
             else ActionsDialog("Apply ${vm.displayModeName(m)}", listOf("This channel only" to { vm.setDisplayMode(m, false) }, "All channels" to { vm.setDisplayMode(m, true) }), onDismiss)
         }
         "offset" -> {
@@ -500,8 +501,9 @@ fun TrackDialogs(vm: MainViewModel, which: String?, onDismiss: () -> Unit) {
             vm.setSleep(it); onDismiss()
         }
         "speed" -> {
+            val speed by vm.speed.collectAsState()
             val speeds = listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 2f)
-            ChoiceDialog("Speed", speeds.map { it to (if (it == 1f) "Normal" else "${it}x") }, vm.speed.value, onDismiss) { vm.setSpeed(it); onDismiss() }
+            ChoiceDialog("Speed", speeds.map { it to (if (it == 1f) "Normal" else "${it}x") }, speed, onDismiss) { vm.setSpeed(it); onDismiss() }
         }
     }
 }
