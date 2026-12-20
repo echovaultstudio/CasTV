@@ -22,9 +22,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: "17"
@@ -38,7 +38,7 @@ jobs:
           "$SDKM" "platforms;android-36" "build-tools;36.0.0" > /dev/null || true
           ls "$ANDROID_HOME/platforms"
 
-      - uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6.5.0
         with:
           gradle-version: "8.14.3"
 
@@ -58,7 +58,7 @@ jobs:
       # Without a release key, a debug keystore kept in the Actions cache keeps the signature stable between builds,
       # so new versions install over old ones.
       - name: Stable debug key
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ~/.android/debug.keystore
           key: castv-debug-keystore-v1
@@ -92,7 +92,7 @@ jobs:
                   text = "\n".join(lines).replace("%", "%25").replace("\r", "").replace("\n", "%0A")
                   print(f"::error title=Lint {rule}::{text}")
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: reports
@@ -102,7 +102,7 @@ jobs:
             app/build/test-results/testDebugUnitTest/*.xml
           if-no-files-found: ignore
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: CasTV-apk
           path: app/build/outputs/apk/release/app-release.apk
@@ -116,9 +116,9 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: CasTV-apk
 
@@ -139,7 +139,7 @@ jobs:
           { echo "path=$name"; echo "tag=$tag"; echo "title=$title"; echo "prerelease=$pre"; } >> "$GITHUB_OUTPUT"
 
       - name: Release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           tag_name: ${{ steps.apk.outputs.tag }}
           target_commitish: ${{ github.sha }}
@@ -159,7 +159,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         continue-on-error: true
         with:
           name: reports
